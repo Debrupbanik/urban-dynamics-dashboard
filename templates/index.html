@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UrbanDynamics | Ecosystem Services Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="icon">🌍</span>
+                <h1>UrbanDynamics</h1>
+            </div>
+            
+            <nav class="nav-menu">
+                <div class="nav-item active" id="nav-dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </div>
+                <div class="nav-item" id="nav-map">
+                    <span class="nav-icon">🗺️</span>
+                    <span>Interactive Map</span>
+                </div>
+                <div class="nav-item" id="nav-reports">
+                    <span class="nav-icon">📑</span>
+                    <span>Reports</span>
+                </div>
+            </nav>
+
+            <div class="controls-section">
+                <h3>Study Area</h3>
+                <select id="city-selector">
+                    <option value="durgapur">Durgapur</option>
+                    <option value="kharagpur">Kharagpur</option>
+                    <option value="kolkata">Kolkata</option>
+                    <option value="siliguri">Siliguri</option>
+                </select>
+
+                <h3>Time Period</h3>
+                <div class="year-selector">
+                    <label><input type="checkbox" value="2001" checked> 2001</label>
+                    <label><input type="checkbox" value="2011" checked> 2011</label>
+                    <label><input type="checkbox" value="2021" checked> 2021</label>
+                    <label><input type="checkbox" value="2024" checked> 2024</label>
+                </div>
+
+                <button id="run-analysis" class="btn-primary">Run Analysis</button>
+                <button id="run-prediction" class="btn-secondary" style="width: 100%; margin-top: 10px; border-color: var(--accent-secondary);">Predict 2031 & 2041</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <div class="header-info">
+                    <h2>Urban Ecosystem Services Analysis</h2>
+                    <p>Monitoring land use changes and ecosystem value impact (2001 - 2024)</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-secondary">Export PDF</button>
+                    <button class="btn-secondary">Export Excel</button>
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                <div class="card map-card">
+                    <div id="map"></div>
+                    <div class="map-legend">
+                        <div class="legend-item"><span class="box built-up"></span> Built-up</div>
+                        <div class="legend-item"><span class="box vegetation"></span> Vegetation</div>
+                        <div class="legend-item"><span class="box water"></span> Water</div>
+                        <div class="legend-item"><span class="box agricultural"></span> Agricultural</div>
+                    </div>
+                    <div class="map-controls">
+                        <div class="layer-control">
+                            <span>Year:</span>
+                            <select id="map-year-selector">
+                                <option value="0">2001</option>
+                                <option value="1">2011</option>
+                                <option value="2">2021</option>
+                                <option value="3" selected>2024</option>
+                            </select>
+                            <span>Layer:</span>
+                            <select id="map-layer">
+                                <option value="lulc">LULC Classification</option>
+                                <option value="ndvi">NDVI (Vegetation)</option>
+                                <option value="ndwi">NDWI (Water)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card chart-card">
+                    <h3>LULC Area Change (km²)</h3>
+                    <canvas id="lulcChart"></canvas>
+                </div>
+
+                <div class="card chart-card">
+                    <h3>ESV Trajectory (M USD)</h3>
+                    <canvas id="esvChart"></canvas>
+                </div>
+
+                <div class="card chart-card">
+                    <h3>Future ESV Projection (M USD)</h3>
+                    <canvas id="predictionChart"></canvas>
+                </div>
+
+                <div class="card stats-card">
+                    <h3>Key Insights</h3>
+                    <div class="stats-list">
+                        <div class="stat-item">
+                            <span class="label">Urban Expansion</span>
+                            <span class="value" id="val-expansion">+24.5%</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">Net ESV Change</span>
+                            <span class="value negative" id="val-esv">-12.8%</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">Shannon Entropy</span>
+                            <span class="value" id="val-entropy">0.78</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

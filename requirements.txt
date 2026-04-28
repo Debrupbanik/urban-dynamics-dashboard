@@ -1,0 +1,11 @@
+flask
+earthengine-api
+pandas
+numpy
+geopandas
+scikit-learn
+reportlab
+xlsxwriter
+python-dotenv
+matplotlib
+plotly
